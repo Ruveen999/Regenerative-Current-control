@@ -5,9 +5,9 @@ a programmable current-controlled power supply with energy recovery.
 
 ## Project status
 
-Early development.
-
-The initial work focuses on mathematical modelling and simulation.
+Python simulations now cover feedforward with P and PI current control,
+resistance mismatch, integral gain comparison, and voltage saturation.
+Anti-windup, converter models, and energy recovery remain future work.
 Hardware implementation is a possible later stage.
 
 ## What are we building?
@@ -89,9 +89,10 @@ Feedforward voltage:
 ## Development roadmap
 
 - [ ] Verify the numerical RL model against its analytical solution.
-- [ ] Generate the ramp-hold-ramp-rest current reference.
-- [ ] Implement PI current control.
-- [ ] Add saturation and anti-windup.
+- [x] Generate the ramp-hold-ramp-rest current reference.
+- [x] Implement PI current control.
+- [x] Add symmetric voltage saturation.
+- [ ] Add anti-windup.
 - [ ] Implement feedforward and compare controller performance.
 - [ ] Develop the averaged H-bridge model.
 - [ ] Develop the switching model and examine current ripple.
@@ -121,16 +122,49 @@ boundary, and whether it comes from simulation or hardware.
 
 ## Tools
 
-The simulation platform and dependencies will be documented when
-selected. Installation and execution instructions will be added
-with the first runnable model.
+Requires Python 3, NumPy, and Matplotlib.
+
+```bash
+python -m pip install numpy matplotlib
+python feedforward_p_control.py
+python feedforward_pi_control.py
+python error_resistance.py
+python PI_check.py
+python pi_gain_comparison.py
+python pi_voltage_limits.py
+```
+
+Each script runs independently and displays its plots.
+
+| Script | Purpose |
+| --- | --- |
+| `feedforward_p_control.py` | Feedforward plus P control with a matching 2 ohm model and coil. |
+| `error_resistance.py` | P tracking with a 2 ohm model and 2.5 ohm actual coil. |
+| `feedforward_pi_control.py` | PI tracking under the same mismatch, with Kp = 5 and Ki = 300. |
+| `PI_check.py` | Longer-hold diagnostic with Ki = 100; changes the reference timing to inspect settling. |
+| `pi_gain_comparison.py` | Compare Ki = 100 and 300 with independent initial states and the original cycle. |
+| `pi_voltage_limits.py` | PI with a ±6 V applied-voltage limit; records requested voltage, applied voltage, and saturation duration. |
+
+The normal cycle ramps to 2 A over 0–0.1 s, holds over 0.1–0.2 s,
+ramps down over 0.2–0.3 s, and rests over 0.3–0.4 s.
+The longer-hold diagnostic instead holds until 0.5 s, ramps down until
+0.6 s, and rests until 0.7 s. All use L = 0.1 H and a 1 ms Euler step.
+
+`RL_Response.py`, `current_reference.py`, and `pi_current_control.py`
+are earlier development scripts. The feedforward scripts above are the
+current tracking examples.
 
 ## Results
 
-No performance results are available yet.
+The scripts generate current-tracking plots. The gain comparison and
+voltage-limit examples also plot voltage and print tracking measurements.
 
-Plots, controller comparisons, and energy calculations will be
-added as the models are implemented and verified.
+The voltage-limit example intentionally retains integral accumulation
+during saturation to study windup before adding anti-windup. The ideal
+RL model allows signed current; it does not yet enforce the planned
+positive-current operating scope or model a converter and DC link.
+Negative voltage alone does not establish recovered energy. Energy
+recovery and hardware performance have not yet been evaluated.
 
 ## References
 
@@ -139,3 +173,4 @@ added as the models are implemented and verified.
 
 - CERN Electrical Power Converters Group:
   https://sy-dep-epc.web.cern.ch/epc-group
+
