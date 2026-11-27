@@ -3,6 +3,21 @@
 An electrical engineering project to design, simulate, and evaluate
 a programmable current-controlled power supply with energy recovery.
 
+## Start here
+
+We tell a coil what current we want. The controller chooses a voltage to try
+to make that happen. These simulations show what works, what goes wrong,
+and why each correction is needed.
+
+Read **[How the current controller works](docs/learning_notes.md)** for a
+step-by-step explanation in simple language, with graphs and examples.
+
+![Current tracking with a voltage limit](docs/figures/05_voltage_limit.svg)
+
+The controller sometimes asks for more than 6 V, but the simulated driver
+can apply only 6 V. Current falls behind, and the integral correction keeps
+growing. The guide explains what happens next.
+
 ## Project status
 
 Python simulations now cover feedforward with P and PI current control,
@@ -93,7 +108,8 @@ Feedforward voltage:
 - [x] Implement PI current control.
 - [x] Add symmetric voltage saturation.
 - [ ] Add anti-windup.
-- [ ] Implement feedforward and compare controller performance.
+- [x] Implement feedforward with P and PI correction.
+- [ ] Compare PI alone against PI plus feedforward under the same conditions.
 - [ ] Develop the averaged H-bridge model.
 - [ ] Develop the switching model and examine current ripple.
 - [ ] Model the DC-link capacitor and energy recovery.
@@ -135,6 +151,12 @@ python pi_voltage_limits.py
 ```
 
 Each script runs independently and displays its plots.
+
+To rebuild the graphs in this README and the guide:
+
+```bash
+python scripts/generate_graphs.py
+```
 
 | Script | Purpose |
 | --- | --- |

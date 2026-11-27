@@ -1,0 +1,44 @@
+{
+  "matching_P": {
+    "hold_time_s": 0.199,
+    "hold_current_A": 2.0,
+    "hold_error_A": 0.0,
+    "max_error_A": 3.5388358909926865e-16,
+    "rms_error_A": 1.174977249459992e-16,
+    "hold_overshoot_A": 0.0
+  },
+  "mismatch_P": {
+    "hold_time_s": 0.199,
+    "hold_current_A": 1.8666745685451425,
+    "hold_error_A": 0.13332543145485753,
+    "max_error_A": 0.1333265722885626,
+    "rms_error_A": 0.08532355614034154,
+    "hold_overshoot_A": 0.0
+  },
+  "mismatch_PI_300": {
+    "hold_time_s": 0.199,
+    "hold_current_A": 2.001013629649767,
+    "hold_error_A": -0.0010136296497669228,
+    "max_error_A": 0.034894110919269083,
+    "rms_error_A": 0.02209241266899748,
+    "hold_overshoot_A": 0.001604894976212634
+  },
+  "longer_hold_PI_100": {
+    "hold_time_s": 0.499,
+    "hold_current_A": 1.999873764919507,
+    "hold_error_A": 0.0001262350804929202,
+    "max_error_A": 0.07580183692157227,
+    "rms_error_A": 0.037299992827883335,
+    "hold_overshoot_A": 0.0
+  },
+  "limited_PI_300": {
+    "hold_time_s": 0.199,
+    "hold_current_A": 2.0004578282957617,
+    "hold_error_A": -0.0004578282957616864,
+    "max_error_A": 0.10394320993520689,
+    "rms_error_A": 0.027051898686295046,
+    "hold_overshoot_A": 0.015478738344897547,
+    "max_requested_V": 7.298943259452725,
+    "saturation_time_s": 0.018000000000000002
+  }
+}
